@@ -4,6 +4,12 @@ this wiki but also feel free to view some nice features and information about th
 ## Pages
 * [Home](Home)
 
+## Summary
+Lithium is a Typescript package available on NPM as a part of the [@elemen-ts](https://element-ts.com) organization.
+It provides a simple yet very in depth medium of sending requests between clients and a server. It is all type safe
+only allowing invocation of implemented methods and requiring the parameters and return types are correct. Lithium also
+allows for peer-to-peer function invocation creating a network that is routed through a central server.
+
 ## Example
 
 #### Shared
@@ -80,6 +86,38 @@ import {MyServerCommands, MyClientCommands} from "./playground-types";
 
 ## Features
 
+### Implement/Invoke
+Once you have a `LiCommandRegistryStructure` ([view docs on 'Command Registry'](CommandRegistry)) set up you can
+simply `implement()` and `invoke()` the commands on both the clients and central server. These are type
+checked off of your command registry and will make sure you not only are talking about a command that exists, but you
+are providing the correct parameters and expecting the correct return type.
+
+### Async
+Everything is written with promises so that you don't have to worry about the messy stuff underneath the scenes. If
+you are interested you can view the page on the [underlying protocol](Protocol) that messages are sent via.
+
+### Typesafe
+If you try to implement/invoke a method with the incorrect command name, parameter, or return value TypeScript will
+throw a compile time error. Whenever you are using lithium you will always know you are using the right types!
+
+### Broadcast
+The server can broadcast the invoking of a command to all clients and coalesce the returned messages together in a
+mapping in parallel where you get an object that follows the type `{[socketId: string]: T | undefined }` where `T` is
+the type the command returns. There is a possibility of `undefined` because instead of using `Promise.all()`, it uses
+a custom promise handler that will not reject if a client throws an error, it will just make the resulting return
+undefined for that singular client in the map. I think this makes most sense for the use of broadcasting.
+
+You can read more about broadcasts on the [broadcast](Broadcast) page.
+
+### Peer-To-Peer
+Another cool feature built into lithium is peer-to-peer command invocation. A `LiSocket` actually takes three type
+parameters. The third is `SC` which stands for _'Sibling Commands'_ and follows the same `LiCommandRegistryStructure`.
+Once `SC` is provided to a `LiSocket`, you can access the `implementSibling()` and `invokeSibling()` methods. These
+allow a client to talk to another client. To allow for peer-to-peer, when initializing a `LiSocket` you must set the
+`allowPeerToPeer` property to `true` in the config object. If you provide an sibling command but do not set the socket
+to allow peer-to-peer the socket will respond as if the command does not exist.
+
+You can read more about peer-to-peer command invoking on the [peer-to-peer](PeerToPeer) page.
 
 ## About
 
