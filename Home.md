@@ -102,6 +102,9 @@ you are interested you can view the page on the [underlying protocol](Protocol) 
 If you try to implement/invoke a method with the incorrect command name, parameter, or return value TypeScript will
 throw a compile time error. Whenever you are using lithium you will always know you are using the right types!
 
+If you are interested in looking at the types that make Lithium work you can view the source code for them in the
+[`LiCommandRegistry.ts` file found here](https://github.com/element-ts/lithium/blob/master/ts/LiCommandRegistry.ts).
+
 ### Broadcast
 The server can broadcast the invoking of a command to all clients and coalesce the returned messages together in a
 mapping in parallel where you get an object that follows the type `{[socketId: string]: T | undefined }` where `T` is
