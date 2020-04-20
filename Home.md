@@ -3,6 +3,12 @@ this wiki but also feel free to view some nice features and information about th
 
 ## Pages
 * [Home](Home)
+* [Server](Server)
+* [Client](Client)
+* [Broadcast](Broadcast)
+* [Peer-to-Peer](PeerToPeer)
+* [Protocol](Protocol)
+* [Command Registry](CommandRegistry)
 
 ## Summary
 Lithium is a Typescript package available on NPM as a part of the [@elemen-ts](https://element-ts.com) organization.
