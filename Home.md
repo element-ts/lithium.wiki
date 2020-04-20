@@ -73,21 +73,17 @@ server.implement("changeFavoriteNumber", async(num: number): Promise<void> => {
 import {LiSocket} from "@element-ts/lithium";
 import {MyServerCommands, MyClientCommands} from "./playground-types";
 
-(async (): Promise<void> => {
+const socket: LiSocket<MyClientCommands, MyServerCommands> = await LiSocket.init({
+    address: "ws://localhost:8080",
+    debug: true
+});
 
-    const socket: LiSocket<MyClientCommands, MyServerCommands> = await LiSocket.init({
-        address: "ws://localhost:8080",
-        debug: true
-    });
+socket.implement("favoriteNumberChanged", async(num: number): Promise<void> => {
+    console.log(`Favorite number is now: ${num}!`);
+    await socket.invoke("changeFavoriteNumber", num + 1);
+});
 
-    socket.implement("favoriteNumberChanged", async(num: number): Promise<void> => {
-    	console.log(`Favorite number is now: ${num}!`);
-        await socket.invoke("changeFavoriteNumber", num + 1);
-    });
-
-    await socket.invoke("changeFavoriteNumber", 0);
-
-})().catch((err: any): void => console.error(err));
+await socket.invoke("changeFavoriteNumber", 0);
 ```
 
 ## Features
